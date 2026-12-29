@@ -1,0 +1,2542 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.f1pitwall.org/ontology/f1-strategy#"
+     xml:base="http://www.f1pitwall.org/ontology/f1-strategy"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:f1="http://www.f1pitwall.org/ontology/f1-strategy#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.f1pitwall.org/ontology/f1-strategy">
+        <owl:versionIRI rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy"/>
+        <dc:creator>Константин Тарасевич</dc:creator>
+        <dc:date>2026-12-23</dc:date>
+        <dc:description xml:lang="en">OWL 2 domain ontology for F1 strategy simulation and BDI multi-agent reasoning.</dc:description>
+        <dc:description xml:lang="bg">OWL 2 домейн онтология за симулация на F1 стратегии и BDI мултиагентни разсъждения.</dc:description>
+        <dc:title xml:lang="en">F1 Multi-Agent Pit Wall Strategy Ontology</dc:title>
+        <dc:title xml:lang="bg">Онтология за F1 стратегии (Pit Wall)</dc:title>
+        <rdfs:label xml:lang="en">F1 Strategy Ontology</rdfs:label>
+        <rdfs:label xml:lang="bg">Онтология за F1 стратегии</rdfs:label>
+        <owl:versionInfo rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</owl:versionInfo>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/elements/1.1/creator -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/creator"/>
+    
+
+
+    <!-- http://purl.org/dc/elements/1.1/date -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/date"/>
+    
+
+
+    <!-- http://purl.org/dc/elements/1.1/description -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/description"/>
+    
+
+
+    <!-- http://purl.org/dc/elements/1.1/source -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/source"/>
+    
+
+
+    <!-- http://purl.org/dc/elements/1.1/title -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/elements/1.1/title"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#appliedToStint -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#appliedToStint">
+        <owl:inverseOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#appliesRule"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <rdfs:label xml:lang="en">applied to stint</rdfs:label>
+        <rdfs:label xml:lang="bg">приложено към стинт</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#appliesRule -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#appliesRule">
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+        <rdfs:label xml:lang="en">applies rule</rdfs:label>
+        <rdfs:label xml:lang="bg">прилага правило</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#drivesForTeam -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#drivesForTeam">
+        <owl:inverseOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#hasTeamDriver"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <rdfs:label xml:lang="en">drives for team</rdfs:label>
+        <rdfs:label xml:lang="bg">кара за отбор</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#hasDriver -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#hasDriver">
+        <owl:inverseOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#participatesIn"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:label xml:lang="en">has driver</rdfs:label>
+        <rdfs:label xml:lang="bg">има пилот</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#hasLap -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#hasLap">
+        <owl:inverseOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#lapOfRace"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <rdfs:label xml:lang="en">has lap</rdfs:label>
+        <rdfs:label xml:lang="bg">има обиколка</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#hasPitStop -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#hasPitStop">
+        <owl:inverseOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#pitStopOfDriver"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PitStop"/>
+        <rdfs:label xml:lang="en">has pit stop</rdfs:label>
+        <rdfs:label xml:lang="bg">има спиране в бокса</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#hasStint -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#hasStint">
+        <owl:inverseOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#stintOfDriver"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <rdfs:label xml:lang="en">has stint</rdfs:label>
+        <rdfs:label xml:lang="bg">има стинт</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#hasTeamDriver -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#hasTeamDriver">
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:label xml:lang="en">has team driver</rdfs:label>
+        <rdfs:label xml:lang="bg">има пилот в отбора</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#hasTrackCondition -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#hasTrackCondition">
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <rdfs:label xml:lang="en">has track condition</rdfs:label>
+        <rdfs:label xml:lang="bg">има състояние на пистата</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#heldAtCircuit -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#heldAtCircuit">
+        <owl:inverseOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#hostsRace"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Circuit"/>
+        <rdfs:label xml:lang="en">held at circuit</rdfs:label>
+        <rdfs:label xml:lang="bg">провежда се на писта</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#hostsRace -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#hostsRace">
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Circuit"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <rdfs:label xml:lang="en">hosts race</rdfs:label>
+        <rdfs:label xml:lang="bg">домакинства състезание</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#isTeammateOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#isTeammateOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:label xml:lang="en">is teammate of</rdfs:label>
+        <rdfs:label xml:lang="bg">е съотборник на</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#lapOfRace -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#lapOfRace">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <rdfs:label xml:lang="en">lap of race</rdfs:label>
+        <rdfs:label xml:lang="bg">обиколка от състезание</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#participatesIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#participatesIn">
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <rdfs:label xml:lang="en">participates in</rdfs:label>
+        <rdfs:label xml:lang="bg">участва в</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#pitStopOfDriver -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#pitStopOfDriver">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PitStop"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:label xml:lang="en">pit stop of driver</rdfs:label>
+        <rdfs:label xml:lang="bg">бокс на пилот</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#precedesLap -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#precedesLap">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <rdfs:label xml:lang="en">precedes lap</rdfs:label>
+        <rdfs:label xml:lang="bg">предхожда обиколка</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#stintOfDriver -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#stintOfDriver">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:label xml:lang="en">stint of driver</rdfs:label>
+        <rdfs:label xml:lang="bg">стинт на пилот</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#triggersDecision -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#triggersDecision">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TelemetryEvent"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyDecision"/>
+        <rdfs:label xml:lang="en">triggers decision</rdfs:label>
+        <rdfs:label xml:lang="bg">предизвиква решение</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#usedInStint -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#usedInStint">
+        <owl:inverseOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#usesCompound"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TyreCompound"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <rdfs:label xml:lang="en">used in stint</rdfs:label>
+        <rdfs:label xml:lang="bg">използвана в стинт</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#usesCompound -->
+
+    <owl:ObjectProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#usesCompound">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <rdfs:range rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TyreCompound"/>
+        <rdfs:label xml:lang="en">uses compound</rdfs:label>
+        <rdfs:label xml:lang="bg">използва смес</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#batterySocPct -->
+
+    <owl:DatatypeProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#batterySocPct">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TelemetryEvent"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">battery SOC (%)</rdfs:label>
+        <rdfs:label xml:lang="bg">заряд на батерията (%)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#driverCode -->
+
+    <owl:DatatypeProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#driverCode">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="en">driver code</rdfs:label>
+        <rdfs:label xml:lang="bg">код на пилот</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#isDryRace -->
+
+    <owl:DatatypeProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#isDryRace">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+        <rdfs:label xml:lang="en">is dry race</rdfs:label>
+        <rdfs:label xml:lang="bg">сухо състезание</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#lapNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#lapNumber">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="en">lap number</rdfs:label>
+        <rdfs:label xml:lang="bg">номер на обиколка</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#lapTimeSec -->
+
+    <owl:DatatypeProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#lapTimeSec">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">lap time (sec)</rdfs:label>
+        <rdfs:label xml:lang="bg">време за обиколка (сек)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#pitLossSec -->
+
+    <owl:DatatypeProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#pitLossSec">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PitStop"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">pit loss (sec)</rdfs:label>
+        <rdfs:label xml:lang="bg">загуба в бокса (сек)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#stintLength -->
+
+    <owl:DatatypeProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#stintLength">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="en">stint length</rdfs:label>
+        <rdfs:label xml:lang="bg">дължина на стинт</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#stintNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#stintNumber">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="en">stint number</rdfs:label>
+        <rdfs:label xml:lang="bg">номер на стинт</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#trackTempC -->
+
+    <owl:DatatypeProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#trackTempC">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+        <rdfs:label xml:lang="en">track temperature (C)</rdfs:label>
+        <rdfs:label xml:lang="bg">температура на пистата (C)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#tyreAge -->
+
+    <owl:DatatypeProperty rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#tyreAge">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="en">tyre age</rdfs:label>
+        <rdfs:label xml:lang="bg">възраст на гумите</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#AgentRole -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#AgentRole">
+        <dc:source>Jason BDI Architecture</dc:source>
+        <rdfs:comment xml:lang="bg">Роля на BDI агент в симулатора.</rdfs:comment>
+        <rdfs:label xml:lang="en">Agent Role</rdfs:label>
+        <rdfs:label xml:lang="bg">Агентна роля</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#BoxNowDecision -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#BoxNowDecision">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyDecision"/>
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:label xml:lang="en">Box Now Decision</rdfs:label>
+        <rdfs:label xml:lang="bg">Решение за незабавен бокс</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Circuit -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Circuit">
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:comment xml:lang="bg">Състезателно трасе.</rdfs:comment>
+        <rdfs:label xml:lang="en">Circuit</rdfs:label>
+        <rdfs:label xml:lang="bg">Писта</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#CompoundC1 -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#CompoundC1">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#HardTyre"/>
+        <dc:source>Pirelli F1 2024</dc:source>
+        <rdfs:label xml:lang="en">C1 Hard Compound</rdfs:label>
+        <rdfs:label xml:lang="bg">Смес C1 (твърда)</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#CompoundC2 -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#CompoundC2">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#HardTyre"/>
+        <dc:source>Pirelli F1 2024</dc:source>
+        <rdfs:label xml:lang="en">C2 Hard Compound</rdfs:label>
+        <rdfs:label xml:lang="bg">Смес C2 (твърда)</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#CompoundC3 -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#CompoundC3">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#MediumTyre"/>
+        <dc:source>Pirelli F1 2024</dc:source>
+        <rdfs:label xml:lang="en">C3 Medium Compound</rdfs:label>
+        <rdfs:label xml:lang="bg">Смес C3 (средна)</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#CompoundC4 -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#CompoundC4">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#SoftTyre"/>
+        <dc:source>Pirelli F1 2024</dc:source>
+        <rdfs:label xml:lang="en">C4 Soft Compound</rdfs:label>
+        <rdfs:label xml:lang="bg">Смес C4 (мека)</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#CompoundC5 -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#CompoundC5">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#SoftTyre"/>
+        <dc:source>Pirelli F1 2024</dc:source>
+        <rdfs:label xml:lang="en">C5 Soft Compound</rdfs:label>
+        <rdfs:label xml:lang="bg">Смес C5 (мека)</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#CoreAgentRoleSet -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#CoreAgentRoleSet">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_PitCrew"/>
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_Powertrain"/>
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_Strategist"/>
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_Validator"/>
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_Weather"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:label xml:lang="en">Core Agent Roles</rdfs:label>
+        <rdfs:label xml:lang="bg">Основни агентни роли</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#CoverOpponentRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#CoverOpponentRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TacticalRule"/>
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:label xml:lang="en">Cover Opponent Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Правило за покриване</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#CriticalWearStint -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#CriticalWearStint">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#tyreAge"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">20</owl:minQualifiedCardinality>
+                        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:label xml:lang="en">Critical Wear Stint</rdfs:label>
+        <rdfs:label xml:lang="bg">Стинт с критично износване</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#DampTrackCondition -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#DampTrackCondition">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <dc:source>FIA Race Control</dc:source>
+        <rdfs:label xml:lang="en">Damp Track Condition</rdfs:label>
+        <rdfs:label xml:lang="bg">Влажна писта</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#DoubleStackPitStop -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#DoubleStackPitStop">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PitStop"/>
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:label xml:lang="en">Double Stack Pit Stop</rdfs:label>
+        <rdfs:label xml:lang="bg">Двоен бокс</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#DriveThroughPenalty -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#DriveThroughPenalty">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Penalty"/>
+        <dc:source>FIA International Sporting Code</dc:source>
+        <rdfs:label xml:lang="en">Drive-Through Penalty</rdfs:label>
+        <rdfs:label xml:lang="bg">Минаване през бокса</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#driverCode"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">Driver</rdfs:label>
+        <rdfs:label xml:lang="bg">Пилот</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#DryCompoundSet -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#DryCompoundSet">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Hard_C1"/>
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Medium_C2"/>
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Soft_C3"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:label xml:lang="en">Dry Tyre Compounds</rdfs:label>
+        <rdfs:label xml:lang="bg">Сухи смеси гуми</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#DryLap -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#DryLap">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#hasTrackCondition"/>
+                        <owl:someValuesFrom rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#DryTrackCondition"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <dc:source>FIA Race Control</dc:source>
+        <rdfs:label xml:lang="en">Dry Lap</rdfs:label>
+        <rdfs:label xml:lang="bg">Суха обиколка</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#DryRace -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#DryRace">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#isDryRace"/>
+                        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Dry Race</rdfs:label>
+        <rdfs:label xml:lang="bg">Сухо състезание</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#DryStint -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#DryStint">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#usesCompound"/>
+                        <owl:someValuesFrom rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#DryTyre"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:label xml:lang="en">Dry Stint</rdfs:label>
+        <rdfs:label xml:lang="bg">Сух стинт</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#DryTrackCondition -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#DryTrackCondition">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <dc:source>FIA Race Control</dc:source>
+        <rdfs:label xml:lang="en">Dry Track Condition</rdfs:label>
+        <rdfs:label xml:lang="bg">Суха писта</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#DryTyre -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#DryTyre">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TyreCompound"/>
+        <owl:disjointWith rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#WetWeatherTyre"/>
+        <rdfs:label xml:lang="en">Dry Tyre</rdfs:label>
+        <rdfs:label xml:lang="bg">Суха гума</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#EmergencyPitStop -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#EmergencyPitStop">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PitStop"/>
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:label xml:lang="en">Emergency Pit Stop</rdfs:label>
+        <rdfs:label xml:lang="bg">Авариен бокс</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#FlagColorSet -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#FlagColorSet">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Flag_Green"/>
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Flag_Red"/>
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Flag_Yellow"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:label xml:lang="en">Flag Colors</rdfs:label>
+        <rdfs:label xml:lang="bg">Цветове на флаговете</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#FlagCondition -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#FlagCondition">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <dc:source>FIA Appendix H</dc:source>
+        <rdfs:label xml:lang="en">Flag Condition</rdfs:label>
+        <rdfs:label xml:lang="bg">Флагово състояние</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#FullSafetyCarPhase -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#FullSafetyCarPhase">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#SafetyCarPhase"/>
+        <dc:source>FIA Sporting Regulations Art. 55</dc:source>
+        <rdfs:label xml:lang="en">Full Safety Car Phase</rdfs:label>
+        <rdfs:label xml:lang="bg">Пълна SC фаза</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#FullWetTyre -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#FullWetTyre">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#WetWeatherTyre"/>
+        <owl:disjointWith rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#IntermediateTyre"/>
+        <rdfs:label xml:lang="en">Full Wet Tyre</rdfs:label>
+        <rdfs:label xml:lang="bg">Пълна дъждовна гума</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#GreenFlagCondition -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#GreenFlagCondition">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <rdfs:label xml:lang="en">Green Flag Condition</rdfs:label>
+        <rdfs:label xml:lang="bg">Зелен флаг</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#HardStint -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#HardStint">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#usesCompound"/>
+                        <owl:someValuesFrom rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#HardTyre"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#DryStint"/>
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:label xml:lang="en">Hard Stint</rdfs:label>
+        <rdfs:label xml:lang="bg">Стинт на твърди гуми</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#HardTyre -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#HardTyre">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#DryTyre"/>
+        <rdfs:label xml:lang="en">Hard Tyre</rdfs:label>
+        <rdfs:label xml:lang="bg">Твърда гума</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#HighDegradationCircuit -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#HighDegradationCircuit">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PermanentCircuit"/>
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:label xml:lang="en">High Degradation Circuit</rdfs:label>
+        <rdfs:label xml:lang="bg">Писта с висока деградация</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#HighDegradationEvent -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#HighDegradationEvent">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TelemetryEvent"/>
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:label xml:lang="en">High Degradation Event</rdfs:label>
+        <rdfs:label xml:lang="bg">Висока деградация</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#IntermediateTyre -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#IntermediateTyre">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#WetWeatherTyre"/>
+        <rdfs:label xml:lang="en">Intermediate Tyre</rdfs:label>
+        <rdfs:label xml:lang="bg">Интермедия гума</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Lap -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Lap">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#lapNumber"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">Lap</rdfs:label>
+        <rdfs:label xml:lang="bg">Обиколка</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#LongStint -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#LongStint">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#stintLength"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">25</owl:minQualifiedCardinality>
+                        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:label xml:lang="en">Long Stint</rdfs:label>
+        <rdfs:label xml:lang="bg">Дълъг стинт</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#MandatoryCompoundRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#MandatoryCompoundRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+        <rdfs:label xml:lang="en">Mandatory Compound Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Задължителна смес</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#MandatoryRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#MandatoryRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+        <dc:source>FIA Sporting Regulations Art. 30</dc:source>
+        <rdfs:label xml:lang="en">Mandatory Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Задължително правило</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#MaxStintLengthRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#MaxStintLengthRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+        <rdfs:label xml:lang="en">Max Stint Length Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Макс. дължина на стинт</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#MediumTyre -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#MediumTyre">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#DryTyre"/>
+        <rdfs:label xml:lang="en">Medium Tyre</rdfs:label>
+        <rdfs:label xml:lang="bg">Средна гума</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#MultiStopRace -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#MultiStopRace">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#hasLap"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:label xml:lang="en">Multi-Stop Race</rdfs:label>
+        <rdfs:label xml:lang="bg">Състезание с много стопове</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#OptionTyreSet -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#OptionTyreSet">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TyreSet"/>
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:label xml:lang="en">Option Tyre Set</rdfs:label>
+        <rdfs:label xml:lang="bg">Агресивен комплект гуми</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#OvercutRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#OvercutRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+        <rdfs:label xml:lang="en">Overcut Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Правило за овъркът</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Penalty -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Penalty">
+        <dc:source>FIA International Sporting Code</dc:source>
+        <rdfs:comment xml:lang="bg">Спортно или времево наказание.</rdfs:comment>
+        <rdfs:label xml:lang="en">Penalty</rdfs:label>
+        <rdfs:label xml:lang="bg">Наказание</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#PermanentCircuit -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#PermanentCircuit">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Circuit"/>
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Permanent Circuit</rdfs:label>
+        <rdfs:label xml:lang="bg">Постоянна писта</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#PitCrewAgent -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#PitCrewAgent">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#AgentRole"/>
+        <dc:source>Jason BDI Architecture</dc:source>
+        <rdfs:label xml:lang="en">Pit Crew Agent</rdfs:label>
+        <rdfs:label xml:lang="bg">Агент бокс екип</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#PitInLap -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#PitInLap">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <dc:source>OpenF1 API Specification</dc:source>
+        <rdfs:label xml:lang="en">Pit In Lap</rdfs:label>
+        <rdfs:label xml:lang="bg">Обиколка за влизане в бокса</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#PitSpeedLimitRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#PitSpeedLimitRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#SafetyRule"/>
+        <dc:source>FIA Sporting Regulations Art. 34</dc:source>
+        <rdfs:label xml:lang="en">Pit Speed Limit Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Ограничение на скоростта в бокса</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#PitStop -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#PitStop">
+        <dc:source>OpenF1 API Specification</dc:source>
+        <rdfs:comment xml:lang="bg">Влизане в питлейна за смяна на гуми.</rdfs:comment>
+        <rdfs:label xml:lang="en">Pit Stop</rdfs:label>
+        <rdfs:label xml:lang="bg">Спиране в бокса</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#PitWindowRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#PitWindowRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+        <rdfs:label xml:lang="en">Pit Window Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Прозорец за бокс</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#PowertrainAgent -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#PowertrainAgent">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#AgentRole"/>
+        <dc:source>Jason BDI Architecture</dc:source>
+        <rdfs:label xml:lang="en">Powertrain Agent</rdfs:label>
+        <rdfs:label xml:lang="bg">Агент задвижване</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#PrimeTyreSet -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#PrimeTyreSet">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TyreSet"/>
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:label xml:lang="en">Prime Tyre Set</rdfs:label>
+        <rdfs:label xml:lang="bg">Основен комплект гуми</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#PunctureEvent -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#PunctureEvent">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TelemetryEvent"/>
+        <dc:source>OpenF1 API Specification</dc:source>
+        <rdfs:label xml:lang="en">Puncture Event</rdfs:label>
+        <rdfs:label xml:lang="bg">Спукана гума</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Race -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Race">
+        <rdfs:label xml:lang="en">Race</rdfs:label>
+        <rdfs:label xml:lang="bg">Състезание</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#RainStartEvent -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#RainStartEvent">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TelemetryEvent"/>
+        <dc:source>OpenF1 API Specification</dc:source>
+        <rdfs:label xml:lang="en">Rain Start Event</rdfs:label>
+        <rdfs:label xml:lang="bg">Начало на дъжд</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#RedFlagCondition -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#RedFlagCondition">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <rdfs:label xml:lang="en">Red Flag Condition</rdfs:label>
+        <rdfs:label xml:lang="bg">Червен флаг</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#RejectedStrategyDecision -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#RejectedStrategyDecision">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyDecision"/>
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:label xml:lang="en">Rejected Strategy Decision</rdfs:label>
+        <rdfs:label xml:lang="bg">Отхвърлена стратегия</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#RivalAgent -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#RivalAgent">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#AgentRole"/>
+        <dc:source>Jason BDI Architecture</dc:source>
+        <rdfs:label xml:lang="en">Rival Agent</rdfs:label>
+        <rdfs:label xml:lang="bg">Агент съперник</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#SafetyCarCondition -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#SafetyCarCondition">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <rdfs:label xml:lang="en">Safety Car Condition</rdfs:label>
+        <rdfs:label xml:lang="bg">Кола за сигурност</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#SafetyCarLap -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#SafetyCarLap">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#hasTrackCondition"/>
+                        <owl:someValuesFrom rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#SafetyCarCondition"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <dc:source>FIA Sporting Regulations Art. 55</dc:source>
+        <rdfs:label xml:lang="en">Safety Car Lap</rdfs:label>
+        <rdfs:label xml:lang="bg">Обиколка под SC</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#SafetyCarPhase -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#SafetyCarPhase">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#FlagCondition"/>
+        <dc:source>FIA Sporting Regulations Art. 55</dc:source>
+        <rdfs:label xml:lang="en">Safety Car Phase</rdfs:label>
+        <rdfs:label xml:lang="bg">Фаза кола за сигурност</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#SafetyRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#SafetyRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+        <dc:source>FIA Sporting Code</dc:source>
+        <rdfs:label xml:lang="en">Safety Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Правило за безопасност</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Sector -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Sector">
+        <dc:source>FIA Timing Guidelines</dc:source>
+        <rdfs:comment xml:lang="bg">Сектор от състезателната писта.</rdfs:comment>
+        <rdfs:label xml:lang="en">Sector</rdfs:label>
+        <rdfs:label xml:lang="bg">Сектор</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Sector1 -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Sector1">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Sector"/>
+        <dc:source>FIA Timing Guidelines</dc:source>
+        <rdfs:label xml:lang="en">Sector 1</rdfs:label>
+        <rdfs:label xml:lang="bg">Сектор 1</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Sector2 -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Sector2">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Sector"/>
+        <dc:source>FIA Timing Guidelines</dc:source>
+        <rdfs:label xml:lang="en">Sector 2</rdfs:label>
+        <rdfs:label xml:lang="bg">Сектор 2</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Sector3 -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Sector3">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Sector"/>
+        <dc:source>FIA Timing Guidelines</dc:source>
+        <rdfs:label xml:lang="en">Sector 3</rdfs:label>
+        <rdfs:label xml:lang="bg">Сектор 3</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#ShortStint -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#ShortStint">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#stintLength"/>
+                        <owl:maxQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">10</owl:maxQualifiedCardinality>
+                        <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:label xml:lang="en">Short Stint</rdfs:label>
+        <rdfs:label xml:lang="bg">Къс стинт</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#SlickCCompound -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#SlickCCompound">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#DryTyre"/>
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:label xml:lang="en">Slick C-Compound</rdfs:label>
+        <rdfs:label xml:lang="bg">Слик C-смес</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#SoftStint -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#SoftStint">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#usesCompound"/>
+                        <owl:someValuesFrom rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#SoftTyre"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#DryStint"/>
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:label xml:lang="en">Soft Stint</rdfs:label>
+        <rdfs:label xml:lang="bg">Стинт на меки гуми</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#SoftTyre -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#SoftTyre">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#DryTyre"/>
+        <rdfs:label xml:lang="en">Soft Tyre</rdfs:label>
+        <rdfs:label xml:lang="bg">Мека гума</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#StandardPitStop -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#StandardPitStop">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PitStop"/>
+        <dc:source>OpenF1 API Specification</dc:source>
+        <rdfs:label xml:lang="en">Standard Pit Stop</rdfs:label>
+        <rdfs:label xml:lang="bg">Стандартен бокс</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#StayOutDecision -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#StayOutDecision">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyDecision"/>
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:label xml:lang="en">Stay Out Decision</rdfs:label>
+        <rdfs:label xml:lang="bg">Решение за оставане</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Stint -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#usesCompound"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TyreCompound"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">Stint</rdfs:label>
+        <rdfs:label xml:lang="bg">Стинт</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#StrategistAgent -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#StrategistAgent">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#AgentRole"/>
+        <dc:source>Jason BDI Architecture</dc:source>
+        <rdfs:label xml:lang="en">Strategist Agent</rdfs:label>
+        <rdfs:label xml:lang="bg">Агент стратег</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#StrategyDecision -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#StrategyDecision">
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:comment xml:lang="bg">Решение на мултиагентната система.</rdfs:comment>
+        <rdfs:label xml:lang="en">Strategy Decision</rdfs:label>
+        <rdfs:label xml:lang="bg">Стратегическо решение</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule">
+        <rdfs:label xml:lang="en">Strategy Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Стратегическо правило</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#StreetCircuit -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#StreetCircuit">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Circuit"/>
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Street Circuit</rdfs:label>
+        <rdfs:label xml:lang="bg">Градска писта</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#TacticalRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#TacticalRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+        <dc:source>F1 Pit Wall v3 Architecture</dc:source>
+        <rdfs:label xml:lang="en">Tactical Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Тактическо правило</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team">
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:comment xml:lang="bg">Конструктор във Формула 1.</rdfs:comment>
+        <rdfs:label xml:lang="en">Team</rdfs:label>
+        <rdfs:label xml:lang="bg">Отбор</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#TelemetryEvent -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#TelemetryEvent">
+        <dc:source>OpenF1 API Specification</dc:source>
+        <rdfs:comment xml:lang="bg">Сигнал от телеметрия или метеорология.</rdfs:comment>
+        <rdfs:label xml:lang="en">Telemetry Event</rdfs:label>
+        <rdfs:label xml:lang="bg">Телеметрично събитие</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#TimePenalty -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#TimePenalty">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Penalty"/>
+        <dc:source>FIA International Sporting Code</dc:source>
+        <rdfs:label xml:lang="en">Time Penalty</rdfs:label>
+        <rdfs:label xml:lang="bg">Времево наказание</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition">
+        <rdfs:label xml:lang="en">Track Condition</rdfs:label>
+        <rdfs:label xml:lang="bg">Състояние на пистата</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#TwoCompoundRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#TwoCompoundRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#MandatoryRule"/>
+        <dc:source>FIA Sporting Regulations Art. 30.5</dc:source>
+        <rdfs:label xml:lang="en">Two Compound Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Правило за две смеси</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#TyreCompound -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#TyreCompound">
+        <rdfs:label xml:lang="en">Tyre Compound</rdfs:label>
+        <rdfs:label xml:lang="bg">Смес гуми</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#TyreSet -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#TyreSet">
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:comment xml:lang="bg">Конкретен комплект гуми за уикенда.</rdfs:comment>
+        <rdfs:label xml:lang="en">Tyre Set</rdfs:label>
+        <rdfs:label xml:lang="bg">Комплект гуми</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#UndercutRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#UndercutRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+        <rdfs:label xml:lang="en">Undercut Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Правило за ъндъркът</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#ValidatorAgent -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#ValidatorAgent">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#AgentRole"/>
+        <dc:source>Jason BDI Architecture</dc:source>
+        <rdfs:label xml:lang="en">Validator Agent</rdfs:label>
+        <rdfs:label xml:lang="bg">Регулаторен валидатор</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#VirtualSafetyCarCondition -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#VirtualSafetyCarCondition">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <rdfs:label xml:lang="en">Virtual Safety Car Condition</rdfs:label>
+        <rdfs:label xml:lang="bg">Виртуална кола за сигурност</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#VirtualSafetyCarPhase -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#VirtualSafetyCarPhase">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#SafetyCarPhase"/>
+        <dc:source>FIA Sporting Regulations Art. 56</dc:source>
+        <rdfs:label xml:lang="bg">VSC фаза</rdfs:label>
+        <rdfs:label xml:lang="en">Virtual Safety Car Phase</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#WeatherAgent -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#WeatherAgent">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#AgentRole"/>
+        <dc:source>Jason BDI Architecture</dc:source>
+        <rdfs:label xml:lang="en">Weather Agent</rdfs:label>
+        <rdfs:label xml:lang="bg">Метео агент</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#WetCompoundSet -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#WetCompoundSet">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#FullWet_W2"/>
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Inter_W1"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:label xml:lang="en">Wet Tyre Compounds</rdfs:label>
+        <rdfs:label xml:lang="bg">Мокри смеси гуми</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#WetLap -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#WetLap">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#hasTrackCondition"/>
+                        <owl:someValuesFrom rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#WetTrackCondition"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+        <dc:source>FIA Race Control</dc:source>
+        <rdfs:label xml:lang="en">Wet Lap</rdfs:label>
+        <rdfs:label xml:lang="bg">Мокра обиколка</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#WetRace -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#WetRace">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#isDryRace"/>
+                        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Wet Race</rdfs:label>
+        <rdfs:label xml:lang="bg">Мокро състезание</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#WetStint -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#WetStint">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#usesCompound"/>
+                        <owl:someValuesFrom rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#WetWeatherTyre"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <dc:source>Pirelli F1 Technical Guide</dc:source>
+        <rdfs:label xml:lang="en">Wet Stint</rdfs:label>
+        <rdfs:label xml:lang="bg">Мокър стинт</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#WetSwitchRule -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#WetSwitchRule">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TacticalRule"/>
+        <dc:source>FIA Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Wet Switch Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Правило за смяна при дъжд</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#WetTrackCondition -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#WetTrackCondition">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <rdfs:label xml:lang="en">Wet Track Condition</rdfs:label>
+        <rdfs:label xml:lang="bg">Мокра писта</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#WetWeatherTyre -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#WetWeatherTyre">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TyreCompound"/>
+        <rdfs:label xml:lang="en">Wet Weather Tyre</rdfs:label>
+        <rdfs:label xml:lang="bg">Мокра гума</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#YellowFlagCondition -->
+
+    <owl:Class rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#YellowFlagCondition">
+        <rdfs:subClassOf rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+        <rdfs:label xml:lang="en">Yellow Flag Condition</rdfs:label>
+        <rdfs:label xml:lang="bg">Жълт флаг</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#BahrainGP2024 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#BahrainGP2024">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+        <isDryRace rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</isDryRace>
+        <rdfs:label xml:lang="en">Bahrain Grand Prix 2024</rdfs:label>
+        <rdfs:label xml:lang="bg">Гран При на Бахрейн 2024</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Bahrain -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Bahrain">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PermanentCircuit"/>
+        <dc:source>FIA Circuit Registry</dc:source>
+        <rdfs:label xml:lang="en">Bahrain International Circuit</rdfs:label>
+        <rdfs:label xml:lang="bg">Бахрейн</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Interlagos -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Interlagos">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PermanentCircuit"/>
+        <dc:source>FIA Circuit Registry</dc:source>
+        <rdfs:label xml:lang="en">Interlagos Circuit</rdfs:label>
+        <rdfs:label xml:lang="bg">Интерлагос</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Jeddah -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Jeddah">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StreetCircuit"/>
+        <dc:source>FIA Circuit Registry</dc:source>
+        <rdfs:label xml:lang="en">Jeddah Corniche Circuit</rdfs:label>
+        <rdfs:label xml:lang="bg">Джеда</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Monaco -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Monaco">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StreetCircuit"/>
+        <dc:source>FIA Circuit Registry</dc:source>
+        <rdfs:label xml:lang="en">Circuit de Monaco</rdfs:label>
+        <rdfs:label xml:lang="bg">Монако</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Monza -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Monza">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PermanentCircuit"/>
+        <dc:source>FIA Circuit Registry</dc:source>
+        <rdfs:label xml:lang="en">Autodromo Nazionale Monza</rdfs:label>
+        <rdfs:label xml:lang="bg">Монца</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Silverstone -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Silverstone">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#HighDegradationCircuit"/>
+        <dc:source>FIA Circuit Registry</dc:source>
+        <rdfs:label xml:lang="en">Silverstone Circuit</rdfs:label>
+        <rdfs:label xml:lang="bg">Силвърстоун</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Spa -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Spa">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PermanentCircuit"/>
+        <dc:source>FIA Circuit Registry</dc:source>
+        <rdfs:label xml:lang="en">Spa-Francorchamps</rdfs:label>
+        <rdfs:label xml:lang="bg">Спа-Франкоршамп</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Suzuka -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Circuit_Suzuka">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#HighDegradationCircuit"/>
+        <dc:source>FIA Circuit Registry</dc:source>
+        <rdfs:label xml:lang="en">Suzuka Circuit</rdfs:label>
+        <rdfs:label xml:lang="bg">Сузука</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_ALB -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_ALB">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Williams"/>
+        <driverCode>ALB</driverCode>
+        <rdfs:label xml:lang="en">Alexander Albon</rdfs:label>
+        <rdfs:label xml:lang="bg">Алекс Албън</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_ALO -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_ALO">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_AstonMartin"/>
+        <driverCode>ALO</driverCode>
+        <rdfs:label xml:lang="en">Fernando Alonso</rdfs:label>
+        <rdfs:label xml:lang="bg">Фернандо Алонсо</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_BOT -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_BOT">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Sauber"/>
+        <driverCode>BOT</driverCode>
+        <rdfs:label xml:lang="en">Valtteri Bottas</rdfs:label>
+        <rdfs:label xml:lang="bg">Валтери Ботас</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_COL -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_COL">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Williams"/>
+        <driverCode>COL</driverCode>
+        <rdfs:label xml:lang="en">Franco Colapinto</rdfs:label>
+        <rdfs:label xml:lang="bg">Франко Колапинто</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_GAS -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_GAS">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Alpine"/>
+        <driverCode>GAS</driverCode>
+        <rdfs:label xml:lang="en">Pierre Gasly</rdfs:label>
+        <rdfs:label xml:lang="bg">Пиер Гасли</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_HAM -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_HAM">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Mercedes"/>
+        <driverCode>HAM</driverCode>
+        <rdfs:label xml:lang="en">Lewis Hamilton</rdfs:label>
+        <rdfs:label xml:lang="bg">Люис Хамилтън</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_HUL -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_HUL">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Haas"/>
+        <driverCode>HUL</driverCode>
+        <rdfs:label xml:lang="en">Nico Hulkenberg</rdfs:label>
+        <rdfs:label xml:lang="bg">Нико Хюлкенберг</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_LAW -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_LAW">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_RB"/>
+        <driverCode>LAW</driverCode>
+        <rdfs:label xml:lang="en">Liam Lawson</rdfs:label>
+        <rdfs:label xml:lang="bg">Лиам Лоусън</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_LEC -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_LEC">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Ferrari"/>
+        <driverCode>LEC</driverCode>
+        <rdfs:label xml:lang="en">Charles Leclerc</rdfs:label>
+        <rdfs:label xml:lang="bg">Шарл Льоклер</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_MAG -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_MAG">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Haas"/>
+        <driverCode>MAG</driverCode>
+        <rdfs:label xml:lang="en">Kevin Magnussen</rdfs:label>
+        <rdfs:label xml:lang="bg">Кевин Магнусен</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_NOR -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_NOR">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_McLaren"/>
+        <driverCode>NOR</driverCode>
+        <rdfs:label xml:lang="en">Lando Norris</rdfs:label>
+        <rdfs:label xml:lang="bg">Ландо Норис</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_OCO -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_OCO">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Alpine"/>
+        <driverCode>OCO</driverCode>
+        <rdfs:label xml:lang="en">Esteban Ocon</rdfs:label>
+        <rdfs:label xml:lang="bg">Естебан Окон</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_PER -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_PER">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_RedBull"/>
+        <driverCode>PER</driverCode>
+        <rdfs:label xml:lang="en">Sergio Perez</rdfs:label>
+        <rdfs:label xml:lang="bg">Серхио Перес</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_PIA -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_PIA">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_McLaren"/>
+        <driverCode>PIA</driverCode>
+        <rdfs:label xml:lang="en">Oscar Piastri</rdfs:label>
+        <rdfs:label xml:lang="bg">Оскар Пиастри</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_RUS -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_RUS">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Mercedes"/>
+        <driverCode>RUS</driverCode>
+        <rdfs:label xml:lang="en">George Russell</rdfs:label>
+        <rdfs:label xml:lang="bg">Джордж Ръсел</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_SAI -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_SAI">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Ferrari"/>
+        <driverCode>SAI</driverCode>
+        <rdfs:label xml:lang="en">Carlos Sainz</rdfs:label>
+        <rdfs:label xml:lang="bg">Карлос Сайнц</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_STR -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_STR">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_AstonMartin"/>
+        <driverCode>STR</driverCode>
+        <rdfs:label xml:lang="en">Lance Stroll</rdfs:label>
+        <rdfs:label xml:lang="bg">Ланс Строл</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_TSU -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_TSU">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_RB"/>
+        <driverCode>TSU</driverCode>
+        <rdfs:label xml:lang="en">Yuki Tsunoda</rdfs:label>
+        <rdfs:label xml:lang="bg">Юки Цунода</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_VER -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_VER">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_RedBull"/>
+        <driverCode>VER</driverCode>
+        <rdfs:label xml:lang="en">Max Verstappen</rdfs:label>
+        <rdfs:label xml:lang="bg">Макс Верстапен</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Driver_ZHO -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_ZHO">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+        <drivesForTeam rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team_Sauber"/>
+        <driverCode>ZHO</driverCode>
+        <rdfs:label xml:lang="en">Zhou Guanyu</rdfs:label>
+        <rdfs:label xml:lang="bg">Джоу Гуаню</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Flag_Green -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Flag_Green">
+        <rdfs:label xml:lang="en">Green Flag</rdfs:label>
+        <rdfs:label xml:lang="bg">Зелен флаг</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Flag_Red -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Flag_Red">
+        <rdfs:label xml:lang="en">Red Flag</rdfs:label>
+        <rdfs:label xml:lang="bg">Червен флаг</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Flag_Yellow -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Flag_Yellow">
+        <rdfs:label xml:lang="en">Yellow Flag</rdfs:label>
+        <rdfs:label xml:lang="bg">Жълт флаг</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#FullWet_W2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#FullWet_W2">
+        <rdfs:label xml:lang="en">Full Wet W2</rdfs:label>
+        <rdfs:label xml:lang="bg">Пълна мокра W2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Hard_C1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Hard_C1">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#HardTyre"/>
+        <rdfs:label xml:lang="en">Hard Compound C1</rdfs:label>
+        <rdfs:label xml:lang="bg">Твърда смес C1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Inter_W1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Inter_W1">
+        <rdfs:label xml:lang="en">Intermediate Wet W1</rdfs:label>
+        <rdfs:label xml:lang="bg">Интермедия W1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Medium_C2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Medium_C2">
+        <rdfs:label xml:lang="en">Medium Compound C2</rdfs:label>
+        <rdfs:label xml:lang="bg">Средна смес C2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Role_PitCrew -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_PitCrew">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PitCrewAgent"/>
+        <rdfs:label xml:lang="en">Pit Crew Role</rdfs:label>
+        <rdfs:label xml:lang="bg">Роля: Бокс екип</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Role_Powertrain -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_Powertrain">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PowertrainAgent"/>
+        <rdfs:label xml:lang="en">Powertrain Role</rdfs:label>
+        <rdfs:label xml:lang="bg">Роля: Задвижване</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Role_Rival -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_Rival">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#RivalAgent"/>
+        <rdfs:label xml:lang="en">Rival Role</rdfs:label>
+        <rdfs:label xml:lang="bg">Роля: Съперник</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Role_Strategist -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_Strategist">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#StrategistAgent"/>
+        <rdfs:label xml:lang="en">Strategist Role</rdfs:label>
+        <rdfs:label xml:lang="bg">Роля: Стратег</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Role_Validator -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_Validator">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#ValidatorAgent"/>
+        <rdfs:label xml:lang="en">Validator Role</rdfs:label>
+        <rdfs:label xml:lang="bg">Роля: Валидатор</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Role_Weather -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Role_Weather">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#WeatherAgent"/>
+        <rdfs:label xml:lang="en">Weather Role</rdfs:label>
+        <rdfs:label xml:lang="bg">Роля: Метеоролог</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Rule_MaxStint30 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Rule_MaxStint30">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#MaxStintLengthRule"/>
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Max Stint 30 Laps</rdfs:label>
+        <rdfs:label xml:lang="bg">Макс. стинт 30 обиколки</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Rule_OvercutWindow -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Rule_OvercutWindow">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#OvercutRule"/>
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Overcut Window</rdfs:label>
+        <rdfs:label xml:lang="bg">Прозорец за овъркът</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Rule_PitSpeed80 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Rule_PitSpeed80">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#PitSpeedLimitRule"/>
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Pit Speed Limit 80 km/h</rdfs:label>
+        <rdfs:label xml:lang="bg">Лимит в бокса 80 км/ч</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Rule_TwoCompounds -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Rule_TwoCompounds">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#TwoCompoundRule"/>
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Two Compounds Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Правило за две смеси</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Rule_UndercutWindow -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Rule_UndercutWindow">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#UndercutRule"/>
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Undercut Window</rdfs:label>
+        <rdfs:label xml:lang="bg">Прозорец за ъндъркът</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Rule_WetSwitch -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Rule_WetSwitch">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#WetSwitchRule"/>
+        <dc:source>FIA Formula 1 Sporting Regulations</dc:source>
+        <rdfs:label xml:lang="en">Wet Switch Rule</rdfs:label>
+        <rdfs:label xml:lang="bg">Правило за смяна при дъжд</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Soft_C3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Soft_C3">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#SoftTyre"/>
+        <rdfs:label xml:lang="en">Soft Compound C3</rdfs:label>
+        <rdfs:label xml:lang="bg">Мека смес C3</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_1">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <appliesRule rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Rule_TwoCompounds"/>
+        <stintOfDriver rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver_VER"/>
+        <usesCompound rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Soft_C3"/>
+        <stintLength rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</stintLength>
+        <stintNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stintNumber>
+        <tyreAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</tyreAge>
+        <rdfs:label xml:lang="en">Reference Stint 1</rdfs:label>
+        <rdfs:label xml:lang="bg">Референтен стинт 1</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_2">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <appliesRule rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Rule_TwoCompounds"/>
+        <stintOfDriver rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver_NOR"/>
+        <usesCompound rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Hard_C1"/>
+        <stintLength rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">28</stintLength>
+        <stintNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stintNumber>
+        <tyreAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</tyreAge>
+        <rdfs:label xml:lang="en">Reference Stint 2</rdfs:label>
+        <rdfs:label xml:lang="bg">Референтен стинт 2</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_3">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <appliesRule rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Rule_TwoCompounds"/>
+        <stintOfDriver rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver_LEC"/>
+        <usesCompound rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Soft_C3"/>
+        <stintLength rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</stintLength>
+        <stintNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stintNumber>
+        <tyreAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</tyreAge>
+        <rdfs:label xml:lang="en">Reference Stint 3</rdfs:label>
+        <rdfs:label xml:lang="bg">Референтен стинт 3</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_4 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_4">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <appliesRule rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Rule_TwoCompounds"/>
+        <stintOfDriver rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver_HAM"/>
+        <usesCompound rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Hard_C1"/>
+        <stintLength rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">26</stintLength>
+        <stintNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stintNumber>
+        <tyreAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</tyreAge>
+        <rdfs:label xml:lang="en">Reference Stint 4</rdfs:label>
+        <rdfs:label xml:lang="bg">Референтен стинт 4</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_5 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_5">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <appliesRule rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Rule_TwoCompounds"/>
+        <stintOfDriver rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver_PIA"/>
+        <usesCompound rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Soft_C3"/>
+        <stintLength rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</stintLength>
+        <stintNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</stintNumber>
+        <tyreAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">14</tyreAge>
+        <rdfs:label xml:lang="en">Reference Stint 5</rdfs:label>
+        <rdfs:label xml:lang="bg">Референтен стинт 5</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_6 -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint_Ref_6">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+        <appliesRule rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Rule_TwoCompounds"/>
+        <stintOfDriver rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Driver_RUS"/>
+        <usesCompound rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Hard_C1"/>
+        <stintLength rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">21</stintLength>
+        <stintNumber rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</stintNumber>
+        <tyreAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</tyreAge>
+        <rdfs:label xml:lang="en">Reference Stint 6</rdfs:label>
+        <rdfs:label xml:lang="bg">Референтен стинт 6</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team_Alpine -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team_Alpine">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <dc:source>FIA Formula 1 Entry List</dc:source>
+        <rdfs:label xml:lang="en">Alpine F1</rdfs:label>
+        <rdfs:label xml:lang="bg">Алпин</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team_AstonMartin -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team_AstonMartin">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <dc:source>FIA Formula 1 Entry List</dc:source>
+        <rdfs:label xml:lang="en">Aston Martin</rdfs:label>
+        <rdfs:label xml:lang="bg">Астън Мартин</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team_Ferrari -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team_Ferrari">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <dc:source>FIA Formula 1 Entry List</dc:source>
+        <rdfs:label xml:lang="en">Scuderia Ferrari</rdfs:label>
+        <rdfs:label xml:lang="bg">Скудерия Ферари</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team_Haas -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team_Haas">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <dc:source>FIA Formula 1 Entry List</dc:source>
+        <rdfs:label xml:lang="en">Haas F1</rdfs:label>
+        <rdfs:label xml:lang="bg">Хаас</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team_McLaren -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team_McLaren">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <dc:source>FIA Formula 1 Entry List</dc:source>
+        <rdfs:label xml:lang="en">McLaren F1</rdfs:label>
+        <rdfs:label xml:lang="bg">Макларън</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team_Mercedes -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team_Mercedes">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <dc:source>FIA Formula 1 Entry List</dc:source>
+        <rdfs:label xml:lang="en">Mercedes-AMG</rdfs:label>
+        <rdfs:label xml:lang="bg">Мерцедес-АМГ</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team_RB -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team_RB">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <dc:source>FIA Formula 1 Entry List</dc:source>
+        <rdfs:label xml:lang="en">Visa Cash App RB</rdfs:label>
+        <rdfs:label xml:lang="bg">РБ</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team_RedBull -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team_RedBull">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <dc:source>FIA Formula 1 Entry List</dc:source>
+        <rdfs:label xml:lang="en">Red Bull Racing</rdfs:label>
+        <rdfs:label xml:lang="bg">Ред Бул Рейсинг</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team_Sauber -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team_Sauber">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <dc:source>FIA Formula 1 Entry List</dc:source>
+        <rdfs:label xml:lang="en">Kick Sauber</rdfs:label>
+        <rdfs:label xml:lang="bg">Заубер</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.f1pitwall.org/ontology/f1-strategy#Team_Williams -->
+
+    <owl:NamedIndividual rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Team_Williams">
+        <rdf:type rdf:resource="http://www.f1pitwall.org/ontology/f1-strategy#Team"/>
+        <dc:source>FIA Formula 1 Entry List</dc:source>
+        <rdfs:label xml:lang="en">Williams Racing</rdfs:label>
+        <rdfs:label xml:lang="bg">Уилямс</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Lap"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Race"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Stint"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#StrategyRule"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#TrackCondition"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#TyreCompound"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#GreenFlagCondition"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#RedFlagCondition"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#SafetyCarCondition"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#VirtualSafetyCarCondition"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#WetTrackCondition"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#YellowFlagCondition"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#HardTyre"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#MediumTyre"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#SoftTyre"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#MandatoryCompoundRule"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#MaxStintLengthRule"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#OvercutRule"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#PitWindowRule"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#UndercutRule"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_ALB"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_ALO"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_BOT"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_COL"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_GAS"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_HAM"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_HUL"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_LAW"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_LEC"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_MAG"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_NOR"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_OCO"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_PER"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_PIA"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_RUS"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_SAI"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_STR"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_TSU"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_VER"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Driver_ZHO"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Hard_C1"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Medium_C2"/>
+            <rdf:Description rdf:about="http://www.f1pitwall.org/ontology/f1-strategy#Soft_C3"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
